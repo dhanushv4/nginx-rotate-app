@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Infrastructure Dashboard</title>
+    <meta http-equiv="refresh" content="5">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 50px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #cbd5e1;
+        }
+
+        .container {
+            padding: 40px 50px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 250px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #1d4ed8;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            text-align: center;
+            background: #e2e8f0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Cloud Infrastructure Dashboard</h1>
+    <p>AWS EC2 & S3 Deployment Environment</p>
+</header>
+
+<div class="container">
+
+    <h2>Infrastructure Overview</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>EC2 Server</h3>
+            <p>Application Server</p>
+            <p class="status">● Running</p>
+        </div>
+
+        <div class="card">
+            <h3>Amazon S3</h3>
+            <p>Static Website Storage</p>
+            <p class="status">● Available</p>
+        </div>
+
+        <div class="card">
+            <h3>Web Service</h3>
+            <p>HTTP Application</p>
+            <p class="status">● Online</p>
+        </div>
+
+        <div class="card">
+            <h3>Deployment</h3>
+            <p>Latest Version</p>
+            <p class="status">● Successful</p>
+        </div>
+
+    </div>
+
+    <h2>Environment Information</h2>
+
+    <div class="card">
+        <p><strong>Cloud Provider:</strong> AWS</p>
+        <p><strong>Compute:</strong> Amazon EC2</p>
+        <p><strong>Storage:</strong> Amazon S3</p>
+        <p><strong>Operating System:</strong> Linux</p>
+        <p><strong>Status:</strong> Production Ready</p>
+    </div>
+
+</div>
+
+<footer>
+    Cloud Infrastructure Project | AWS | Linux | DevOps
+</footer>
+
+</body>
+</html>

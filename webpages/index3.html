@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Monitoring</title>
+    <meta http-equiv="refresh" content="5">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff7ed;
+            color: #292524;
+        }
+
+        header {
+            background: #9a3412;
+            color: white;
+            padding: 30px 50px;
+        }
+
+        .container {
+            padding: 40px 50px;
+        }
+
+        .monitor {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .online {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #fed7aa;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>System Monitoring</h1>
+    <p>Cloud infrastructure health and service status</p>
+</header>
+
+<div class="container">
+
+    <div class="monitor">
+        <h2>System Health</h2>
+
+        <div class="metric">
+            <span>EC2 Instance</span>
+            <span class="online">● Healthy</span>
+        </div>
+
+        <div class="metric">
+            <span>Web Server</span>
+            <span class="online">● Running</span>
+        </div>
+
+        <div class="metric">
+            <span>S3 Storage</span>
+            <span class="online">● Available</span>
+        </div>
+
+        <div class="metric">
+            <span>Application</span>
+            <span class="online">● Online</span>
+        </div>
+    </div>
+
+    <div class="monitor">
+        <h2>Infrastructure Details</h2>
+
+        <p><strong>Server Type:</strong> Cloud Virtual Machine</p>
+        <p><strong>Operating System:</strong> Linux</p>
+        <p><strong>Storage Service:</strong> Amazon S3</p>
+        <p><strong>Network:</strong> AWS VPC</p>
+        <p><strong>Monitoring:</strong> Enabled</p>
+    </div>
+
+    <div class="monitor">
+        <h2>Auto Refresh</h2>
+        <p>This monitoring dashboard automatically refreshes every 5 seconds.</p>
+        <p class="online">● System Status: Operational</p>
+    </div>
+
+</div>
+
+<footer>
+    AWS Infrastructure Monitoring | Cloud & DevOps Project
+</footer>
+
+</body>
+</html>
