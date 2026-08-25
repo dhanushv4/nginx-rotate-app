@@ -1,0 +1,55 @@
+# OS files
+
+.DS_Store
+Thumbs.db
+
+# Editor files
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+
+*.tmp
+*.temp
+*.log
+
+# Environment files
+
+.env
+.env.*
+
+# Node dependencies
+
+node_modules/
+
+# Python cache
+
+**pycache**/
+*.pyc
+
+# Build files
+
+dist/
+build/
+
+# Docker override files
+
+docker-compose.override.yml
+
+# Local development files
+
+*.local
+
+# AWS credentials
+
+.aws/
+credentials
+*.pem
+
+# Backup files
+
+*.bak
+*~
