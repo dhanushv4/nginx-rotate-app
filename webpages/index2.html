@@ -1,117 +1,429 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <title>Application Deployment</title>
-    <meta http-equiv="refresh" content="5">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f8fafc;
-            color: #1e293b;
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+```
+<title>Cloud Infrastructure Dashboard</title>
+
+<meta http-equiv="refresh" content="5">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background: #0f172a;
+        color: #e2e8f0;
+        min-height: 100vh;
+    }
+
+    .navbar {
+        background: #020617;
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #1e293b;
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .live {
+        color: #22c55e;
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 45px 50px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .hero {
+        margin-bottom: 35px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        margin-bottom: 10px;
+    }
+
+    .hero p {
+        color: #94a3b8;
+        font-size: 16px;
+    }
+
+    .overview {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+
+    .stat {
+        background: #1e293b;
+        padding: 25px;
+        border-radius: 14px;
+        border: 1px solid #334155;
+    }
+
+    .stat h3 {
+        color: #94a3b8;
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .stat strong {
+        font-size: 28px;
+    }
+
+    .green {
+        color: #22c55e;
+    }
+
+    .blue {
+        color: #38bdf8;
+    }
+
+    .purple {
+        color: #a78bfa;
+    }
+
+    .orange {
+        color: #fb923c;
+    }
+
+    .section-title {
+        margin-bottom: 18px;
+    }
+
+    .services {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+
+    .service {
+        background: #1e293b;
+        padding: 25px;
+        border-radius: 14px;
+        border: 1px solid #334155;
+    }
+
+    .service-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .service h3 {
+        font-size: 19px;
+    }
+
+    .badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        background: #14532d;
+        color: #86efac;
+    }
+
+    .service p {
+        color: #94a3b8;
+        line-height: 1.6;
+    }
+
+    .progress {
+        margin-top: 18px;
+        height: 7px;
+        background: #334155;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 82%;
+        background: #38bdf8;
+    }
+
+    .pipeline {
+        background: #1e293b;
+        padding: 30px;
+        border-radius: 14px;
+        border: 1px solid #334155;
+        margin-bottom: 35px;
+    }
+
+    .steps {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .step {
+        flex: 1;
+        text-align: center;
+        padding: 18px 10px;
+        background: #0f172a;
+        border-radius: 10px;
+    }
+
+    .step-icon {
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    .step small {
+        color: #94a3b8;
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        background: #020617;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+        .overview {
+            grid-template-columns: repeat(2, 1fr);
         }
 
-        header {
-            background: #065f46;
-            color: white;
-            padding: 30px 50px;
+        .services {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .navbar {
+            padding: 18px 20px;
         }
 
         .container {
-            padding: 40px 50px;
+            padding: 30px 20px;
         }
 
-        .deployment {
-            background: white;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        .hero h1 {
+            font-size: 30px;
         }
 
-        .success {
-            color: #16a34a;
-            font-weight: bold;
+        .overview {
+            grid-template-columns: 1fr;
         }
 
-        .info {
-            display: flex;
-            gap: 40px;
-            flex-wrap: wrap;
+        .steps {
+            flex-direction: column;
         }
+    }
+</style>
+```
 
-        .info div {
-            background: #ecfdf5;
-            padding: 20px;
-            border-radius: 10px;
-            min-width: 180px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #e2e8f0;
-        }
-    </style>
 </head>
 
 <body>
 
-<header>
-    <h1>Application Deployment Center</h1>
-    <p>Cloud-based application deployment and monitoring</p>
-</header>
+```
+<nav class="navbar">
+    <div class="logo">☁ CloudOps</div>
 
-<div class="container">
-
-    <div class="deployment">
-        <h2>Deployment Status</h2>
-        <p class="success">● Deployment Successful</p>
-        <p>The latest application version has been successfully deployed to the AWS environment.</p>
+    <div class="live">
+        ● SYSTEM ONLINE
     </div>
+</nav>
 
-    <h2>Application Environment</h2>
 
-    <div class="info">
+<main class="container">
 
-        <div>
-            <strong>Environment</strong>
-            <p>Production</p>
+    <section class="hero">
+        <h1>Infrastructure Overview</h1>
+
+        <p>
+            Real-time overview of cloud resources, containers and deployment services.
+        </p>
+    </section>
+
+
+    <section class="overview">
+
+        <div class="stat">
+            <h3>EC2 INSTANCES</h3>
+            <strong class="blue">03</strong>
         </div>
 
-        <div>
-            <strong>Server</strong>
-            <p>Amazon EC2</p>
+        <div class="stat">
+            <h3>DOCKER CONTAINERS</h3>
+            <strong class="green">08</strong>
         </div>
 
-        <div>
-            <strong>Storage</strong>
-            <p>Amazon S3</p>
+        <div class="stat">
+            <h3>CPU USAGE</h3>
+            <strong class="purple">42%</strong>
         </div>
 
-        <div>
-            <strong>Platform</strong>
-            <p>Linux</p>
+        <div class="stat">
+            <h3>UPTIME</h3>
+            <strong class="orange">99.9%</strong>
         </div>
 
-    </div>
+    </section>
 
-    <div class="deployment">
-        <h2>Deployment Process</h2>
-        <p>✓ Application files uploaded</p>
-        <p>✓ Server configuration completed</p>
-        <p>✓ Web service started</p>
-        <p>✓ Application verified</p>
-        <p class="success">✓ Deployment completed successfully</p>
-    </div>
 
-</div>
+    <h2 class="section-title">Cloud Services</h2>
+
+
+    <section class="services">
+
+        <div class="service">
+
+            <div class="service-header">
+                <h3>☁ AWS EC2</h3>
+
+                <span class="badge">
+                    Running
+                </span>
+            </div>
+
+            <p>
+                Application server is running successfully
+                and accepting incoming requests.
+            </p>
+
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+
+        </div>
+
+
+        <div class="service">
+
+            <div class="service-header">
+                <h3>🐳 Docker</h3>
+
+                <span class="badge">
+                    Healthy
+                </span>
+            </div>
+
+            <p>
+                Containerized services are running and
+                communicating with the application network.
+            </p>
+
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+
+        </div>
+
+
+        <div class="service">
+
+            <div class="service-header">
+                <h3>⚙ Kubernetes</h3>
+
+                <span class="badge">
+                    Active
+                </span>
+            </div>
+
+            <p>
+                Container orchestration cluster is available
+                for application workloads.
+            </p>
+
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+
+        </div>
+
+
+        <div class="service">
+
+            <div class="service-header">
+                <h3>🚀 CI/CD Pipeline</h3>
+
+                <span class="badge">
+                    Passed
+                </span>
+            </div>
+
+            <p>
+                Latest application changes have successfully
+                passed the deployment pipeline.
+            </p>
+
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="pipeline">
+
+        <h2>Deployment Pipeline</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-icon">📦</div>
+                <strong>Source</strong>
+                <br>
+                <small>GitHub</small>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">🔨</div>
+                <strong>Build</strong>
+                <br>
+                <small>Docker</small>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">🧪</div>
+                <strong>Test</strong>
+                <br>
+                <small>Passed</small>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">🚀</div>
+                <strong>Deploy</strong>
+                <br>
+                <small>AWS EC2</small>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
 
 <footer>
-    AWS Cloud Deployment | DevOps Environment
+    CloudOps Infrastructure Dashboard | Auto Refresh: 5 Seconds
 </footer>
+```
 
 </body>
 </html>
